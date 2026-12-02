@@ -1,0 +1,785 @@
+{
+  "info": {
+    "name": "Fernando 102 - Loja de Artigos Esportivos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "produtoId",
+      "value": ""
+    },
+    {
+      "key": "clienteId",
+      "value": ""
+    },
+    {
+      "key": "vendaId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Produtos Esportivos",
+      "item": [
+        {
+          "name": "POST Criar Produto Esportivo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeProduto\": \"Bola Oficial Campo Pro\",\n  \"modalidadeEsportiva\": \"Futebol\",\n  \"precoProduto\": 189.9,\n  \"quantidadeEstoque\": 25,\n  \"marca\": \"Penalty\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const resposta = pm.response.json();",
+                  "pm.test('Retorna idProduto gerado', function () { pm.expect(resposta.idProduto).to.be.a('number'); });",
+                  "pm.collectionVariables.set('produtoId', resposta.idProduto);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Listar Todos os Produtos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Retorna lista de produtos', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Buscar Produto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('ID corresponde', function () { pm.expect(pm.response.json().idProduto).to.eql(Number(pm.collectionVariables.get('produtoId'))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Filtrar Produtos por Modalidade",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?modalidade=Futebol",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "modalidade",
+                  "value": "Futebol"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => { pm.response.to.have.status(200); });",
+                  "pm.test('O filtro inclui o registro criado', () => { pm.expect(pm.response.json().some(x => x.idProduto === Number(pm.collectionVariables.get('produtoId')))).to.be.true; });",
+                  "pm.test('Todos os itens atendem ao filtro', () => { pm.expect(pm.response.json().every(x => x.modalidadeEsportiva.includes('Futebol'))).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Atualizar Produto Esportivo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeProduto\": \"Bola Oficial Campo Pro 2026\",\n  \"modalidadeEsportiva\": \"Futebol\",\n  \"precoProduto\": 199.9,\n  \"quantidadeEstoque\": 20,\n  \"marca\": \"Penalty\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Preco atualizado', function () { pm.expect(pm.response.json().precoProduto).to.eql(199.9); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Clientes",
+      "item": [
+        {
+          "name": "POST Criar Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeCliente\": \"Lucas Mendes\",\n  \"cpf\": \"{{cpfTeste}}\",\n  \"telefone\": \"(11) 98765-4321\",\n  \"email\": \"loja.{{cpfTeste}}@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('cpfTeste', String(Date.now()).slice(-11));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const resposta = pm.response.json();",
+                  "pm.test('Retorna idCliente gerado', function () { pm.expect(resposta.idCliente).to.be.a('number'); });",
+                  "pm.collectionVariables.set('clienteId', resposta.idCliente);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Listar Todos os Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Retorna lista de clientes', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Buscar Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('ID corresponde', function () { pm.expect(pm.response.json().idCliente).to.eql(Number(pm.collectionVariables.get('clienteId'))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Filtrar clientes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/clientes?nome=Lucas",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => { pm.response.to.have.status(200); });",
+                  "pm.test('O filtro inclui o registro criado', () => { pm.expect(pm.response.json().some(x => x.idCliente === Number(pm.collectionVariables.get('clienteId')))).to.be.true; });",
+                  "pm.test('Todos os itens atendem ao filtro', () => { pm.expect(pm.response.json().every(x => x.nomeCliente.includes('Lucas'))).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Atualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeCliente\": \"Lucas Mendes Silva\",\n  \"cpf\": \"{{cpfTeste}}\",\n  \"telefone\": \"(11) 99999-0000\",\n  \"email\": \"loja.{{cpfTeste}}@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Nome atualizado', function () { pm.expect(pm.response.json().nomeCliente).to.eql('Lucas Mendes Silva'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Vendas",
+      "item": [
+        {
+          "name": "POST Criar Venda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vendas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vendas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"idCliente\": {{clienteId}}\n  },\n  \"produtoEsportivo\": {\n    \"idProduto\": {{produtoId}}\n  },\n  \"dataVenda\": \"2026-11-24\",\n  \"valorTotal\": 199.9,\n  \"formaPagamento\": \"Pix\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const resposta = pm.response.json();",
+                  "pm.test('Retorna idVenda gerado', function () { pm.expect(resposta.idVenda).to.be.a('number'); });",
+                  "pm.collectionVariables.set('vendaId', resposta.idVenda);",
+                  "pm.test('Venda aponta para o cliente e produto criados', () => { pm.expect(resposta.cliente.idCliente).to.eql(Number(pm.collectionVariables.get('clienteId'))); pm.expect(resposta.produtoEsportivo.idProduto).to.eql(Number(pm.collectionVariables.get('produtoId'))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Listar Todas as Vendas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vendas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vendas"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Retorna lista de vendas', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Buscar Venda por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vendas/{{vendaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vendas",
+                "{{vendaId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('ID corresponde', function () { pm.expect(pm.response.json().idVenda).to.eql(Number(pm.collectionVariables.get('vendaId'))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Filtrar vendas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vendas?formaPagamento=Pix",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => { pm.response.to.have.status(200); });",
+                  "pm.test('O filtro inclui o registro criado', () => { pm.expect(pm.response.json().some(x => x.idVenda === Number(pm.collectionVariables.get('vendaId')))).to.be.true; });",
+                  "pm.test('Todos os itens atendem ao filtro', () => { pm.expect(pm.response.json().every(x => x.formaPagamento.includes('Pix'))).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Atualizar Venda",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vendas/{{vendaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vendas",
+                "{{vendaId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"idCliente\": {{clienteId}}\n  },\n  \"produtoEsportivo\": {\n    \"idProduto\": {{produtoId}}\n  },\n  \"dataVenda\": \"2026-11-24\",\n  \"valorTotal\": 199.9,\n  \"formaPagamento\": \"Cartao de Credito\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Forma de pagamento atualizada', function () { pm.expect(pm.response.json().formaPagamento).to.eql('Cartao de Credito'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Integridade referencial",
+      "item": [
+        {
+          "name": "DELETE Bloquear exclusão vinculada – clientes",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/clientes/{{clienteId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Bloquear exclusão vinculada – produtos",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/produtos/{{produtoId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Recusar venda com cliente inexistente",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/vendas",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": {\n    \"idCliente\": -1\n  },\n  \"produtoEsportivo\": {\n    \"idProduto\": {{produtoId}}\n  },\n  \"dataVenda\": \"2026-11-24\",\n  \"valorTotal\": 199.9,\n  \"formaPagamento\": \"Pix\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Exclusões e conferência",
+      "item": [
+        {
+          "name": "DELETE Excluir Venda",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vendas/{{vendaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vendas",
+                "{{vendaId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Excluir Produto Esportivo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Excluir Cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Conferir exclusão em produtos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => { pm.response.to.have.status(200); });",
+                  "pm.test('Registro removido da lista', () => { pm.expect(pm.response.json().some(x => x.idProduto === Number(pm.collectionVariables.get('produtoId')))).to.be.false; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Conferir exclusão em clientes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/clientes",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => { pm.response.to.have.status(200); });",
+                  "pm.test('Registro removido da lista', () => { pm.expect(pm.response.json().some(x => x.idCliente === Number(pm.collectionVariables.get('clienteId')))).to.be.false; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Conferir exclusão em vendas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vendas",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => { pm.response.to.have.status(200); });",
+                  "pm.test('Registro removido da lista', () => { pm.expect(pm.response.json().some(x => x.idVenda === Number(pm.collectionVariables.get('vendaId')))).to.be.false; });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

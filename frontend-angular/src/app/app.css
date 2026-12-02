@@ -1,0 +1,7 @@
+.topo { background: #123c35; color: white; }
+.topo .limite { min-height: 64px; display: flex; align-items: center; gap: 12px; font-size: 1.12rem; font-weight: 700; }
+.simbolo { display: grid; place-items: center; background: #ccf36b; color: #123c35; width: 32px; height: 32px; border-radius: 8px; font-size: 1.45rem; }
+.limite { max-width: 1176px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; gap: 8px; margin: 20px 0 26px; border-bottom: 1px solid #d5dbd4; }
+nav button { color: #56655f; background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; }
+nav .ativa { color: #16583c; border-bottom-color: #287346; }

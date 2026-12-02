@@ -1,0 +1,78 @@
+<h1>Vendas</h1>
+@if (mensagem()) { <p role="status" class="sucesso">{{ mensagem() }}</p> }
+@if (erro()) { <p role="alert" class="erro">{{ erro() }}</p> }
+<section aria-labelledby="titulo-formulario">
+  <h2 tabindex="-1" id="titulo-formulario">{{ idEdicao === null ? 'Cadastrar venda' : 'Editar venda #' + idEdicao }}</h2>
+  @if (falhaOpcoes()) {
+    <p role="alert">Falha ao carregar clientes e produtos. <button (click)="carregarOpcoes()">Tentar novamente</button></p>
+  }
+  <form #cadastro="ngForm" (ngSubmit)="cadastro.valid && salvar()" ngNativeValidate>
+    <div class="campos">
+      <label>Cliente
+        <select name="idCliente" id="idCliente" [(ngModel)]="formulario.idCliente" required>
+          <option [ngValue]="null" disabled>Selecione</option>
+          @for (item of clientes(); track item.idCliente) {
+            <option [ngValue]="item.idCliente">{{ item.nomeCliente }} ({{ item.idCliente }})</option>
+          }
+        </select>
+      </label>
+      <label>Produto esportivo
+        <select name="idProduto" id="idProduto" [ngModel]="formulario.idProduto" (ngModelChange)="selecionarProduto($event)" required>
+          <option [ngValue]="null" disabled>Selecione</option>
+          @for (item of produtos(); track item.idProduto) {
+            <option [ngValue]="item.idProduto">{{ item.nomeProduto }} ({{ item.idProduto }})</option>
+          }
+        </select>
+      </label>
+      <label>Data da venda
+        <input type="date" name="dataVenda" id="dataVenda" [(ngModel)]="formulario.dataVenda" required>
+      </label>
+      <label>Valor total (R$)
+        <input type="number" name="valorTotal" id="valorTotal" [(ngModel)]="formulario.valorTotal" min="0" step="0.01" max="99999999.99" required>
+      </label>
+      <label>Forma de pagamento
+        <select name="formaPagamento" id="formaPagamento" [(ngModel)]="formulario.formaPagamento" required>
+          <option value="Pix">Pix</option>
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Cartao de Credito">Cartão de crédito</option>
+          <option value="Cartao de Debito">Cartão de débito</option>
+        </select>
+      </label>
+    </div>
+    <div class="acoes">
+      <button type="submit" class="principal" [disabled]="ocupado()">{{ idEdicao === null ? 'Salvar venda' : 'Salvar alterações' }}</button>
+      <button type="button" (click)="limpar()" [disabled]="ocupado()">Limpar</button>
+    </div>
+  </form>
+</section>
+<section aria-labelledby="titulo-lista">
+  <h2 id="titulo-lista">Vendas registradas</h2>
+  <form class="busca" (ngSubmit)="listar()">
+    <label>Forma de pagamento<input type="search" id="filtro" name="filtro" [(ngModel)]="filtro"></label>
+    <button type="submit">Filtrar</button>
+    <button type="button" (click)="filtro = ''; listar()">Listar todos</button>
+  </form>
+  <div class="tabela">
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Cliente</th><th scope="col">Produto</th><th scope="col">Data</th><th scope="col">Total</th><th scope="col">Pagamento</th><th scope="col">Ações</th></tr></thead>
+      <tbody>
+        @for (item of registros(); track item.idVenda) {
+          <tr>
+            <td>{{ item.idVenda }}</td>
+            <td>{{ item.cliente.nomeCliente }}</td>
+            <td>{{ item.produtoEsportivo.nomeProduto }}</td>
+            <td>{{ item.dataVenda.split('-').reverse().join('/') }}</td>
+            <td>{{ moeda.format(item.valorTotal ?? 0) }}</td>
+            <td>{{ item.formaPagamento }}</td>
+            <td>
+              <button type="button" (click)="editar(item)" [disabled]="ocupado()">Editar</button>
+              <button class="excluir" type="button" (click)="excluir(item)" [disabled]="ocupado()">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">{{ carregando() ? 'Carregando…' : 'Nenhum registro encontrado.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<header class="topo">
+  <div class="limite"><span class="simbolo" aria-hidden="true">↗</span><span>Loja de Artigos Esportivos</span></div>
+</header>
+<main class="limite">
+  <nav aria-label="Cadastros da loja">
+    @for (item of abas; track item) {
+      <button type="button" [class.ativa]="aba() === item" [attr.aria-pressed]="aba() === item" (click)="aba.set(item)">{{ item }}</button>
+    }
+  </nav>
+  @switch (aba()) {
+    @case ('Produtos') { <app-produtos /> }
+    @case ('Clientes') { <app-clientes /> }
+    @case ('Vendas') { <app-vendas /> }
+  }
+</main>

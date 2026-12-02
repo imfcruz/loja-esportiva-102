@@ -1,0 +1,56 @@
+<h1>Clientes</h1>
+@if (mensagem()) { <p role="status" class="sucesso">{{ mensagem() }}</p> }
+@if (erro()) { <p role="alert" class="erro">{{ erro() }}</p> }
+<section aria-labelledby="titulo-formulario">
+  <h2 tabindex="-1" id="titulo-formulario">{{ idEdicao === null ? 'Cadastrar cliente' : 'Editar cliente #' + idEdicao }}</h2>
+  <form #cadastro="ngForm" (ngSubmit)="cadastro.valid && salvar()" ngNativeValidate>
+    <div class="campos">
+      <label>Nome do cliente
+        <input type="text" name="nomeCliente" id="nomeCliente" [(ngModel)]="formulario.nomeCliente" maxlength="120" required>
+      </label>
+      <label>CPF
+        <input type="text" name="cpf" id="cpf" [(ngModel)]="formulario.cpf" maxlength="14" required>
+      </label>
+      <label>Telefone
+        <input type="tel" name="telefone" id="telefone" [(ngModel)]="formulario.telefone" maxlength="20" required>
+      </label>
+      <label>E-mail
+        <input type="email" name="email" id="email" [(ngModel)]="formulario.email" maxlength="120" required>
+      </label>
+    </div>
+    <div class="acoes">
+      <button type="submit" class="principal" [disabled]="ocupado()">{{ idEdicao === null ? 'Salvar cliente' : 'Salvar alterações' }}</button>
+      <button type="button" (click)="limpar()" [disabled]="ocupado()">Limpar</button>
+    </div>
+  </form>
+</section>
+<section aria-labelledby="titulo-lista">
+  <h2 id="titulo-lista">Clientes cadastrados</h2>
+  <form class="busca" (ngSubmit)="listar()">
+    <label>Nome do cliente<input type="search" id="filtro" name="filtro" [(ngModel)]="filtro"></label>
+    <button type="submit">Filtrar</button>
+    <button type="button" (click)="filtro = ''; listar()">Listar todos</button>
+  </form>
+  <div class="tabela">
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Cliente</th><th scope="col">CPF</th><th scope="col">Telefone</th><th scope="col">E-mail</th><th scope="col">Ações</th></tr></thead>
+      <tbody>
+        @for (item of registros(); track item.idCliente) {
+          <tr>
+            <td>{{ item.idCliente }}</td>
+            <td>{{ item.nomeCliente }}</td>
+            <td>{{ item.cpf }}</td>
+            <td>{{ item.telefone }}</td>
+            <td>{{ item.email }}</td>
+            <td>
+              <button type="button" (click)="editar(item)" [disabled]="ocupado()">Editar</button>
+              <button class="excluir" type="button" (click)="excluir(item)" [disabled]="ocupado()">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">{{ carregando() ? 'Carregando…' : 'Nenhum registro encontrado.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

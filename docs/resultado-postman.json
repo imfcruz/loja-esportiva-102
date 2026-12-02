@@ -1,0 +1,776 @@
+{
+  "colecao": "Fernando 102 - Loja de Artigos Esportivos",
+  "executor": "Newman",
+  "estatisticas": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 46,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 24,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "tempos": {
+    "responseAverage": 12.291666666666666,
+    "responseMin": 5,
+    "responseMax": 29,
+    "responseSd": 6.779129532780904,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796176120071,
+    "completed": 1796176120677
+  },
+  "falhas": [],
+  "requisicoes": [
+    {
+      "nome": "POST Criar Produto Esportivo",
+      "metodo": "POST",
+      "caminho": "/produtos",
+      "status": 200,
+      "tempoMs": 29,
+      "assercoes": [
+        "Status 200 OK",
+        "Retorna idProduto gerado"
+      ],
+      "resposta": {
+        "idProduto": 6,
+        "nomeProduto": "Bola Oficial Campo Pro",
+        "modalidadeEsportiva": "Futebol",
+        "precoProduto": 189.9,
+        "quantidadeEstoque": 25,
+        "marca": "Penalty"
+      }
+    },
+    {
+      "nome": "GET Listar Todos os Produtos",
+      "metodo": "GET",
+      "caminho": "/produtos",
+      "status": 200,
+      "tempoMs": 9,
+      "assercoes": [
+        "Status 200 OK",
+        "Retorna lista de produtos"
+      ],
+      "resposta": [
+        {
+          "idProduto": 1,
+          "nomeProduto": "Bola Oficial Campo Pro",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 189.9,
+          "quantidadeEstoque": 25,
+          "marca": "Penalty"
+        },
+        {
+          "idProduto": 2,
+          "nomeProduto": "Tenis Corrida Performance",
+          "modalidadeEsportiva": "Corrida",
+          "precoProduto": 429.9,
+          "quantidadeEstoque": 13,
+          "marca": "Asics"
+        },
+        {
+          "idProduto": 3,
+          "nomeProduto": "Raquete Tenis Carbono",
+          "modalidadeEsportiva": "Tenis",
+          "precoProduto": 620.0,
+          "quantidadeEstoque": 8,
+          "marca": "Wilson"
+        },
+        {
+          "idProduto": 6,
+          "nomeProduto": "Bola Oficial Campo Pro",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 189.9,
+          "quantidadeEstoque": 25,
+          "marca": "Penalty"
+        }
+      ]
+    },
+    {
+      "nome": "GET Buscar Produto por ID",
+      "metodo": "GET",
+      "caminho": "/produtos/6",
+      "status": 200,
+      "tempoMs": 7,
+      "assercoes": [
+        "Status 200 OK",
+        "ID corresponde"
+      ],
+      "resposta": {
+        "idProduto": 6,
+        "nomeProduto": "Bola Oficial Campo Pro",
+        "modalidadeEsportiva": "Futebol",
+        "precoProduto": 189.9,
+        "quantidadeEstoque": 25,
+        "marca": "Penalty"
+      }
+    },
+    {
+      "nome": "GET Filtrar Produtos por Modalidade",
+      "metodo": "GET",
+      "caminho": "/produtos",
+      "status": 200,
+      "tempoMs": 24,
+      "assercoes": [
+        "HTTP 200",
+        "O filtro inclui o registro criado",
+        "Todos os itens atendem ao filtro"
+      ],
+      "resposta": [
+        {
+          "idProduto": 1,
+          "nomeProduto": "Bola Oficial Campo Pro",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 189.9,
+          "quantidadeEstoque": 25,
+          "marca": "Penalty"
+        },
+        {
+          "idProduto": 6,
+          "nomeProduto": "Bola Oficial Campo Pro",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 189.9,
+          "quantidadeEstoque": 25,
+          "marca": "Penalty"
+        }
+      ]
+    },
+    {
+      "nome": "PUT Atualizar Produto Esportivo",
+      "metodo": "PUT",
+      "caminho": "/produtos/6",
+      "status": 200,
+      "tempoMs": 16,
+      "assercoes": [
+        "Status 200 OK",
+        "Preco atualizado"
+      ],
+      "resposta": {
+        "idProduto": 6,
+        "nomeProduto": "Bola Oficial Campo Pro 2026",
+        "modalidadeEsportiva": "Futebol",
+        "precoProduto": 199.9,
+        "quantidadeEstoque": 20,
+        "marca": "Penalty"
+      }
+    },
+    {
+      "nome": "POST Criar Cliente",
+      "metodo": "POST",
+      "caminho": "/clientes",
+      "status": 200,
+      "tempoMs": 11,
+      "assercoes": [
+        "Status 200 OK",
+        "Retorna idCliente gerado"
+      ],
+      "resposta": {
+        "idCliente": 5,
+        "nomeCliente": "Lucas Mendes",
+        "cpf": "96176120246",
+        "telefone": "(11) 98765-4321",
+        "email": "loja.96176120246@example.test"
+      }
+    },
+    {
+      "nome": "GET Listar Todos os Clientes",
+      "metodo": "GET",
+      "caminho": "/clientes",
+      "status": 200,
+      "tempoMs": 8,
+      "assercoes": [
+        "Status 200 OK",
+        "Retorna lista de clientes"
+      ],
+      "resposta": [
+        {
+          "idCliente": 1,
+          "nomeCliente": "Lucas Mendes",
+          "cpf": "111.222.333-44",
+          "telefone": "(11) 99999-1111",
+          "email": "lucas.mendes@email.com"
+        },
+        {
+          "idCliente": 2,
+          "nomeCliente": "Mariana Oliveira",
+          "cpf": "222.333.444-55",
+          "telefone": "(11) 98765-2222",
+          "email": "mariana.oliveira@email.com"
+        },
+        {
+          "idCliente": 3,
+          "nomeCliente": "Rafael Costa",
+          "cpf": "333.444.555-66",
+          "telefone": "(11) 98765-3333",
+          "email": "rafael.costa@email.com"
+        },
+        {
+          "idCliente": 5,
+          "nomeCliente": "Lucas Mendes",
+          "cpf": "96176120246",
+          "telefone": "(11) 98765-4321",
+          "email": "loja.96176120246@example.test"
+        }
+      ]
+    },
+    {
+      "nome": "GET Buscar Cliente por ID",
+      "metodo": "GET",
+      "caminho": "/clientes/5",
+      "status": 200,
+      "tempoMs": 6,
+      "assercoes": [
+        "Status 200 OK",
+        "ID corresponde"
+      ],
+      "resposta": {
+        "idCliente": 5,
+        "nomeCliente": "Lucas Mendes",
+        "cpf": "96176120246",
+        "telefone": "(11) 98765-4321",
+        "email": "loja.96176120246@example.test"
+      }
+    },
+    {
+      "nome": "GET Filtrar clientes",
+      "metodo": "GET",
+      "caminho": "/clientes",
+      "status": 200,
+      "tempoMs": 13,
+      "assercoes": [
+        "HTTP 200",
+        "O filtro inclui o registro criado",
+        "Todos os itens atendem ao filtro"
+      ],
+      "resposta": [
+        {
+          "idCliente": 1,
+          "nomeCliente": "Lucas Mendes",
+          "cpf": "111.222.333-44",
+          "telefone": "(11) 99999-1111",
+          "email": "lucas.mendes@email.com"
+        },
+        {
+          "idCliente": 5,
+          "nomeCliente": "Lucas Mendes",
+          "cpf": "96176120246",
+          "telefone": "(11) 98765-4321",
+          "email": "loja.96176120246@example.test"
+        }
+      ]
+    },
+    {
+      "nome": "PUT Atualizar Cliente",
+      "metodo": "PUT",
+      "caminho": "/clientes/5",
+      "status": 200,
+      "tempoMs": 10,
+      "assercoes": [
+        "Status 200 OK",
+        "Nome atualizado"
+      ],
+      "resposta": {
+        "idCliente": 5,
+        "nomeCliente": "Lucas Mendes Silva",
+        "cpf": "96176120246",
+        "telefone": "(11) 99999-0000",
+        "email": "loja.96176120246@example.test"
+      }
+    },
+    {
+      "nome": "POST Criar Venda",
+      "metodo": "POST",
+      "caminho": "/vendas",
+      "status": 200,
+      "tempoMs": 21,
+      "assercoes": [
+        "Status 200 OK",
+        "Retorna idVenda gerado",
+        "Venda aponta para o cliente e produto criados"
+      ],
+      "resposta": {
+        "idVenda": 5,
+        "cliente": {
+          "idCliente": 5,
+          "nomeCliente": "Lucas Mendes Silva",
+          "cpf": "96176120246",
+          "telefone": "(11) 99999-0000",
+          "email": "loja.96176120246@example.test"
+        },
+        "produtoEsportivo": {
+          "idProduto": 6,
+          "nomeProduto": "Bola Oficial Campo Pro 2026",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 199.9,
+          "quantidadeEstoque": 20,
+          "marca": "Penalty"
+        },
+        "dataVenda": "2026-11-24",
+        "valorTotal": 199.9,
+        "formaPagamento": "Pix"
+      }
+    },
+    {
+      "nome": "GET Listar Todas as Vendas",
+      "metodo": "GET",
+      "caminho": "/vendas",
+      "status": 200,
+      "tempoMs": 13,
+      "assercoes": [
+        "Status 200 OK",
+        "Retorna lista de vendas"
+      ],
+      "resposta": [
+        {
+          "idVenda": 1,
+          "cliente": {
+            "idCliente": 1,
+            "nomeCliente": "Lucas Mendes",
+            "cpf": "111.222.333-44",
+            "telefone": "(11) 99999-1111",
+            "email": "lucas.mendes@email.com"
+          },
+          "produtoEsportivo": {
+            "idProduto": 1,
+            "nomeProduto": "Bola Oficial Campo Pro",
+            "modalidadeEsportiva": "Futebol",
+            "precoProduto": 189.9,
+            "quantidadeEstoque": 25,
+            "marca": "Penalty"
+          },
+          "dataVenda": "2026-11-10",
+          "valorTotal": 189.9,
+          "formaPagamento": "Cartao de Credito"
+        },
+        {
+          "idVenda": 2,
+          "cliente": {
+            "idCliente": 2,
+            "nomeCliente": "Mariana Oliveira",
+            "cpf": "222.333.444-55",
+            "telefone": "(11) 98765-2222",
+            "email": "mariana.oliveira@email.com"
+          },
+          "produtoEsportivo": {
+            "idProduto": 2,
+            "nomeProduto": "Tenis Corrida Performance",
+            "modalidadeEsportiva": "Corrida",
+            "precoProduto": 429.9,
+            "quantidadeEstoque": 13,
+            "marca": "Asics"
+          },
+          "dataVenda": "2026-11-12",
+          "valorTotal": 449.9,
+          "formaPagamento": "Cartao de Credito"
+        },
+        {
+          "idVenda": 3,
+          "cliente": {
+            "idCliente": 3,
+            "nomeCliente": "Rafael Costa",
+            "cpf": "333.444.555-66",
+            "telefone": "(11) 98765-3333",
+            "email": "rafael.costa@email.com"
+          },
+          "produtoEsportivo": {
+            "idProduto": 3,
+            "nomeProduto": "Raquete Tenis Carbono",
+            "modalidadeEsportiva": "Tenis",
+            "precoProduto": 620.0,
+            "quantidadeEstoque": 8,
+            "marca": "Wilson"
+          },
+          "dataVenda": "2026-11-15",
+          "valorTotal": 620.0,
+          "formaPagamento": "Cartao de Debito"
+        },
+        {
+          "idVenda": 5,
+          "cliente": {
+            "idCliente": 5,
+            "nomeCliente": "Lucas Mendes Silva",
+            "cpf": "96176120246",
+            "telefone": "(11) 99999-0000",
+            "email": "loja.96176120246@example.test"
+          },
+          "produtoEsportivo": {
+            "idProduto": 6,
+            "nomeProduto": "Bola Oficial Campo Pro 2026",
+            "modalidadeEsportiva": "Futebol",
+            "precoProduto": 199.9,
+            "quantidadeEstoque": 20,
+            "marca": "Penalty"
+          },
+          "dataVenda": "2026-11-24",
+          "valorTotal": 199.9,
+          "formaPagamento": "Pix"
+        }
+      ]
+    },
+    {
+      "nome": "GET Buscar Venda por ID",
+      "metodo": "GET",
+      "caminho": "/vendas/5",
+      "status": 200,
+      "tempoMs": 6,
+      "assercoes": [
+        "Status 200 OK",
+        "ID corresponde"
+      ],
+      "resposta": {
+        "idVenda": 5,
+        "cliente": {
+          "idCliente": 5,
+          "nomeCliente": "Lucas Mendes Silva",
+          "cpf": "96176120246",
+          "telefone": "(11) 99999-0000",
+          "email": "loja.96176120246@example.test"
+        },
+        "produtoEsportivo": {
+          "idProduto": 6,
+          "nomeProduto": "Bola Oficial Campo Pro 2026",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 199.9,
+          "quantidadeEstoque": 20,
+          "marca": "Penalty"
+        },
+        "dataVenda": "2026-11-24",
+        "valorTotal": 199.9,
+        "formaPagamento": "Pix"
+      }
+    },
+    {
+      "nome": "GET Filtrar vendas",
+      "metodo": "GET",
+      "caminho": "/vendas",
+      "status": 200,
+      "tempoMs": 9,
+      "assercoes": [
+        "HTTP 200",
+        "O filtro inclui o registro criado",
+        "Todos os itens atendem ao filtro"
+      ],
+      "resposta": [
+        {
+          "idVenda": 5,
+          "cliente": {
+            "idCliente": 5,
+            "nomeCliente": "Lucas Mendes Silva",
+            "cpf": "96176120246",
+            "telefone": "(11) 99999-0000",
+            "email": "loja.96176120246@example.test"
+          },
+          "produtoEsportivo": {
+            "idProduto": 6,
+            "nomeProduto": "Bola Oficial Campo Pro 2026",
+            "modalidadeEsportiva": "Futebol",
+            "precoProduto": 199.9,
+            "quantidadeEstoque": 20,
+            "marca": "Penalty"
+          },
+          "dataVenda": "2026-11-24",
+          "valorTotal": 199.9,
+          "formaPagamento": "Pix"
+        }
+      ]
+    },
+    {
+      "nome": "PUT Atualizar Venda",
+      "metodo": "PUT",
+      "caminho": "/vendas/5",
+      "status": 200,
+      "tempoMs": 14,
+      "assercoes": [
+        "Status 200 OK",
+        "Forma de pagamento atualizada"
+      ],
+      "resposta": {
+        "idVenda": 5,
+        "cliente": {
+          "idCliente": 5,
+          "nomeCliente": "Lucas Mendes Silva",
+          "cpf": "96176120246",
+          "telefone": "(11) 99999-0000",
+          "email": "loja.96176120246@example.test"
+        },
+        "produtoEsportivo": {
+          "idProduto": 6,
+          "nomeProduto": "Bola Oficial Campo Pro 2026",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 199.9,
+          "quantidadeEstoque": 20,
+          "marca": "Penalty"
+        },
+        "dataVenda": "2026-11-24",
+        "valorTotal": 199.9,
+        "formaPagamento": "Cartao de Credito"
+      }
+    },
+    {
+      "nome": "DELETE Bloquear exclusão vinculada – clientes",
+      "metodo": "DELETE",
+      "caminho": "/clientes/5",
+      "status": 409,
+      "tempoMs": 28,
+      "assercoes": [
+        "HTTP 409"
+      ],
+      "resposta": {
+        "message": "O banco recusou a operação. Confira os campos obrigatórios, CPF ou e-mail duplicado e vínculos com vendas."
+      }
+    },
+    {
+      "nome": "DELETE Bloquear exclusão vinculada – produtos",
+      "metodo": "DELETE",
+      "caminho": "/produtos/6",
+      "status": 409,
+      "tempoMs": 8,
+      "assercoes": [
+        "HTTP 409"
+      ],
+      "resposta": {
+        "message": "O banco recusou a operação. Confira os campos obrigatórios, CPF ou e-mail duplicado e vínculos com vendas."
+      }
+    },
+    {
+      "nome": "POST Recusar venda com cliente inexistente",
+      "metodo": "POST",
+      "caminho": "/vendas",
+      "status": 404,
+      "tempoMs": 17,
+      "assercoes": [
+        "HTTP 404"
+      ],
+      "resposta": {
+        "timestamp": "2026-12-02T01:48:40.560+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/vendas"
+      }
+    },
+    {
+      "nome": "DELETE Excluir Venda",
+      "metodo": "DELETE",
+      "caminho": "/vendas/5",
+      "status": 200,
+      "tempoMs": 9,
+      "assercoes": [
+        "Status 200 OK"
+      ],
+      "resposta": null
+    },
+    {
+      "nome": "DELETE Excluir Produto Esportivo",
+      "metodo": "DELETE",
+      "caminho": "/produtos/6",
+      "status": 200,
+      "tempoMs": 7,
+      "assercoes": [
+        "Status 200 OK"
+      ],
+      "resposta": null
+    },
+    {
+      "nome": "DELETE Excluir Cliente",
+      "metodo": "DELETE",
+      "caminho": "/clientes/5",
+      "status": 200,
+      "tempoMs": 8,
+      "assercoes": [
+        "Status 200 OK"
+      ],
+      "resposta": null
+    },
+    {
+      "nome": "GET Conferir exclusão em produtos",
+      "metodo": "GET",
+      "caminho": "/produtos",
+      "status": 200,
+      "tempoMs": 6,
+      "assercoes": [
+        "HTTP 200",
+        "Registro removido da lista"
+      ],
+      "resposta": [
+        {
+          "idProduto": 1,
+          "nomeProduto": "Bola Oficial Campo Pro",
+          "modalidadeEsportiva": "Futebol",
+          "precoProduto": 189.9,
+          "quantidadeEstoque": 25,
+          "marca": "Penalty"
+        },
+        {
+          "idProduto": 2,
+          "nomeProduto": "Tenis Corrida Performance",
+          "modalidadeEsportiva": "Corrida",
+          "precoProduto": 429.9,
+          "quantidadeEstoque": 13,
+          "marca": "Asics"
+        },
+        {
+          "idProduto": 3,
+          "nomeProduto": "Raquete Tenis Carbono",
+          "modalidadeEsportiva": "Tenis",
+          "precoProduto": 620.0,
+          "quantidadeEstoque": 8,
+          "marca": "Wilson"
+        }
+      ]
+    },
+    {
+      "nome": "GET Conferir exclusão em clientes",
+      "metodo": "GET",
+      "caminho": "/clientes",
+      "status": 200,
+      "tempoMs": 5,
+      "assercoes": [
+        "HTTP 200",
+        "Registro removido da lista"
+      ],
+      "resposta": [
+        {
+          "idCliente": 1,
+          "nomeCliente": "Lucas Mendes",
+          "cpf": "111.222.333-44",
+          "telefone": "(11) 99999-1111",
+          "email": "lucas.mendes@email.com"
+        },
+        {
+          "idCliente": 2,
+          "nomeCliente": "Mariana Oliveira",
+          "cpf": "222.333.444-55",
+          "telefone": "(11) 98765-2222",
+          "email": "mariana.oliveira@email.com"
+        },
+        {
+          "idCliente": 3,
+          "nomeCliente": "Rafael Costa",
+          "cpf": "333.444.555-66",
+          "telefone": "(11) 98765-3333",
+          "email": "rafael.costa@email.com"
+        }
+      ]
+    },
+    {
+      "nome": "GET Conferir exclusão em vendas",
+      "metodo": "GET",
+      "caminho": "/vendas",
+      "status": 200,
+      "tempoMs": 11,
+      "assercoes": [
+        "HTTP 200",
+        "Registro removido da lista"
+      ],
+      "resposta": [
+        {
+          "idVenda": 1,
+          "cliente": {
+            "idCliente": 1,
+            "nomeCliente": "Lucas Mendes",
+            "cpf": "111.222.333-44",
+            "telefone": "(11) 99999-1111",
+            "email": "lucas.mendes@email.com"
+          },
+          "produtoEsportivo": {
+            "idProduto": 1,
+            "nomeProduto": "Bola Oficial Campo Pro",
+            "modalidadeEsportiva": "Futebol",
+            "precoProduto": 189.9,
+            "quantidadeEstoque": 25,
+            "marca": "Penalty"
+          },
+          "dataVenda": "2026-11-10",
+          "valorTotal": 189.9,
+          "formaPagamento": "Cartao de Credito"
+        },
+        {
+          "idVenda": 2,
+          "cliente": {
+            "idCliente": 2,
+            "nomeCliente": "Mariana Oliveira",
+            "cpf": "222.333.444-55",
+            "telefone": "(11) 98765-2222",
+            "email": "mariana.oliveira@email.com"
+          },
+          "produtoEsportivo": {
+            "idProduto": 2,
+            "nomeProduto": "Tenis Corrida Performance",
+            "modalidadeEsportiva": "Corrida",
+            "precoProduto": 429.9,
+            "quantidadeEstoque": 13,
+            "marca": "Asics"
+          },
+          "dataVenda": "2026-11-12",
+          "valorTotal": 449.9,
+          "formaPagamento": "Cartao de Credito"
+        },
+        {
+          "idVenda": 3,
+          "cliente": {
+            "idCliente": 3,
+            "nomeCliente": "Rafael Costa",
+            "cpf": "333.444.555-66",
+            "telefone": "(11) 98765-3333",
+            "email": "rafael.costa@email.com"
+          },
+          "produtoEsportivo": {
+            "idProduto": 3,
+            "nomeProduto": "Raquete Tenis Carbono",
+            "modalidadeEsportiva": "Tenis",
+            "precoProduto": 620.0,
+            "quantidadeEstoque": 8,
+            "marca": "Wilson"
+          },
+          "dataVenda": "2026-11-15",
+          "valorTotal": 620.0,
+          "formaPagamento": "Cartao de Debito"
+        }
+      ]
+    }
+  ]
+}

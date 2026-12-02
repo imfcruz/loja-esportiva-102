@@ -1,0 +1,60 @@
+<h1>Produtos esportivos</h1>
+@if (mensagem()) { <p role="status" class="sucesso">{{ mensagem() }}</p> }
+@if (erro()) { <p role="alert" class="erro">{{ erro() }}</p> }
+<section aria-labelledby="titulo-formulario">
+  <h2 tabindex="-1" id="titulo-formulario">{{ idEdicao === null ? 'Cadastrar produto' : 'Editar produto #' + idEdicao }}</h2>
+  <form #cadastro="ngForm" (ngSubmit)="cadastro.valid && salvar()" ngNativeValidate>
+    <div class="campos">
+      <label>Nome do produto
+        <input type="text" name="nomeProduto" id="nomeProduto" [(ngModel)]="formulario.nomeProduto" maxlength="120" required>
+      </label>
+      <label>Modalidade esportiva
+        <input type="text" name="modalidadeEsportiva" id="modalidadeEsportiva" [(ngModel)]="formulario.modalidadeEsportiva" maxlength="80" required>
+      </label>
+      <label>Marca (opcional)
+        <input type="text" name="marca" id="marca" [(ngModel)]="formulario.marca" maxlength="60">
+      </label>
+      <label>Preço (R$)
+        <input type="number" name="precoProduto" id="precoProduto" [(ngModel)]="formulario.precoProduto" min="0" step="0.01" max="99999999.99" required>
+      </label>
+      <label>Quantidade em estoque
+        <input type="number" name="quantidadeEstoque" id="quantidadeEstoque" [(ngModel)]="formulario.quantidadeEstoque" min="0" step="1" max="2147483647" required>
+      </label>
+    </div>
+    <div class="acoes">
+      <button type="submit" class="principal" [disabled]="ocupado()">{{ idEdicao === null ? 'Salvar produto' : 'Salvar alterações' }}</button>
+      <button type="button" (click)="limpar()" [disabled]="ocupado()">Limpar</button>
+    </div>
+  </form>
+</section>
+<section aria-labelledby="titulo-lista">
+  <h2 id="titulo-lista">Produtos cadastrados</h2>
+  <form class="busca" (ngSubmit)="listar()">
+    <label>Modalidade esportiva<input type="search" id="filtro" name="filtro" [(ngModel)]="filtro"></label>
+    <button type="submit">Filtrar</button>
+    <button type="button" (click)="filtro = ''; listar()">Listar todos</button>
+  </form>
+  <div class="tabela">
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Produto</th><th scope="col">Modalidade</th><th scope="col">Marca</th><th scope="col">Preço</th><th scope="col">Estoque</th><th scope="col">Ações</th></tr></thead>
+      <tbody>
+        @for (item of registros(); track item.idProduto) {
+          <tr>
+            <td>{{ item.idProduto }}</td>
+            <td>{{ item.nomeProduto }}</td>
+            <td>{{ item.modalidadeEsportiva }}</td>
+            <td>{{ item.marca || '—' }}</td>
+            <td>{{ moeda.format(item.precoProduto ?? 0) }}</td>
+            <td>{{ item.quantidadeEstoque }}</td>
+            <td>
+              <button type="button" (click)="editar(item)" [disabled]="ocupado()">Editar</button>
+              <button class="excluir" type="button" (click)="excluir(item)" [disabled]="ocupado()">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">{{ carregando() ? 'Carregando…' : 'Nenhum registro encontrado.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

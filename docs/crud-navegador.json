@@ -1,0 +1,149 @@
+{
+  "terminoUtc": "2026-12-02T02:20:53.175963+00:00",
+  "requisicoesObservadas": [
+    {
+      "interface": "thymeleaf",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8080/produtos",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8080/produtos?modalidade=V%C3%B4lei",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:8080/produtos/5",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8080/clientes",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8080/clientes?nome=Ana%20do%20V%C3%B4lei%20Azul",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:8080/clientes/5",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8080/vendas",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:8080/vendas/5",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8080/vendas",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:8080/vendas/5",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:8080/clientes/5",
+      "status": 200
+    },
+    {
+      "interface": "thymeleaf",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:8080/produtos/5",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:4200/produtos",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:4200/produtos?modalidade=V%C3%B4lei",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:4200/produtos/6",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:4200/clientes",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:4200/clientes?nome=Ana%20do%20V%C3%B4lei%20Verde",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:4200/clientes/6",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:4200/vendas",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:4200/vendas/6",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:4200/vendas",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:4200/vendas/6",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:4200/clientes/6",
+      "status": 200
+    },
+    {
+      "interface": "angular",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:4200/produtos/6",
+      "status": 200
+    }
+  ]
+}

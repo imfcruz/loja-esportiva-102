@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>102 - Sistema de Controle de Loja de Artigos Esportivos</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --accent: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 600; }
+    header p { font-size: 0.88rem; opacity: 0.88; margin-top: 2px; }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 16px 40px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    button.btn {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-edit { background: #0284c7; color: #fff; padding: 5px 10px; font-size: 0.8rem; }
+    .btn-delete { background: var(--danger); color: #fff; padding: 5px 10px; font-size: 0.8rem; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+    .toolbar input { max-width: 240px; }
+    .toolbar input.id-input { max-width: 110px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    .empty { text-align: center; color: var(--muted); padding: 18px; }
+    .status {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>102. Sistema de Controle de Loja de Artigos Esportivos</h1>
+    <p>Cadastro de produtos, clientes e vendas • Thymeleaf</p>
+  </header>
+
+  <main>
+    <div id="status" class="status"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="produtos">Produtos Esportivos</button>
+      <button class="tab-btn" data-tab="clientes">Clientes</button>
+      <button class="tab-btn" data-tab="vendas">Vendas</button>
+    </div>
+
+    <section id="tab-produtos" class="panel active">
+      <div class="card">
+        <h2 id="produto-form-title">Cadastrar Produto Esportivo (INSERT)</h2>
+        <form id="form-produto">
+          <input type="hidden" id="produto-id" />
+          <div class="grid">
+            <div>
+              <label for="nomeProduto">Nome do Produto</label>
+              <input id="nomeProduto" required />
+            </div>
+            <div>
+              <label for="modalidadeEsportiva">Modalidade Esportiva</label>
+              <input id="modalidadeEsportiva" required />
+            </div>
+            <div>
+              <label for="precoProduto">Preco (R$)</label>
+              <input id="precoProduto" type="number" step="0.01" min="0" required />
+            </div>
+            <div>
+              <label for="quantidadeEstoque">Quantidade em Estoque</label>
+              <input id="quantidadeEstoque" type="number" min="0" required />
+            </div>
+            <div>
+              <label for="marca">Marca</label>
+              <input id="marca" />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="btn-salvar-produto" class="btn btn-primary">Salvar Produto</button>
+            <button type="button" class="btn btn-secondary" onclick="resetProdutoForm()">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Produtos Cadastrados (SELECT / UPDATE / DELETE)</h2>
+        <div class="toolbar">
+          <input id="filtro-produto-id" class="id-input" type="number" min="1" placeholder="ID..." />
+          <button type="button" class="btn btn-primary" onclick="buscarProdutoPorId()">Buscar por ID</button>
+          <input id="filtro-modalidade" placeholder="Filtrar por modalidade..." />
+          <button type="button" class="btn btn-primary" onclick="carregarProdutos()">Filtrar</button>
+          <button type="button" class="btn btn-secondary" onclick="limparFiltrosProduto()">Listar Todos</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Produto</th>
+                <th>Modalidade</th>
+                <th>Marca</th>
+                <th>Preco</th>
+                <th>Estoque</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-produtos">
+              <tr th:each="p : ${produtos}">
+                <td th:text="${p.idProduto}"></td>
+                <td th:text="${p.nomeProduto}"></td>
+                <td th:text="${p.modalidadeEsportiva}"></td>
+                <td th:text="${p.marca}"></td>
+                <td th:text="${p.precoProduto}"></td>
+                <td th:text="${p.quantidadeEstoque}"></td>
+                <td th:attr="data-id=${p.idProduto}">
+                  <button class="btn btn-edit" onclick="editarProduto(Number(this.parentElement.dataset.id))">Editar</button>
+                  <button class="btn btn-delete" onclick="excluirProduto(Number(this.parentElement.dataset.id))">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-clientes" class="panel">
+      <div class="card">
+        <h2 id="cliente-form-title">Cadastrar Cliente (INSERT)</h2>
+        <form id="form-cliente">
+          <input type="hidden" id="cliente-id" />
+          <div class="grid">
+            <div>
+              <label for="nomeCliente">Nome Completo</label>
+              <input id="nomeCliente" required />
+            </div>
+            <div>
+              <label for="cpf">CPF</label>
+              <input id="cpf" placeholder="000.000.000-00" required />
+            </div>
+            <div>
+              <label for="telefone">Telefone</label>
+              <input id="telefone" placeholder="(11) 99999-9999" required />
+            </div>
+            <div>
+              <label for="email">E-mail</label>
+              <input id="email" type="email" required />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="btn-salvar-cliente" class="btn btn-primary">Salvar Cliente</button>
+            <button type="button" class="btn btn-secondary" onclick="resetClienteForm()">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Clientes Cadastrados (SELECT / UPDATE / DELETE)</h2>
+        <div class="toolbar">
+          <input id="filtro-cliente-id" class="id-input" type="number" min="1" placeholder="ID..." />
+          <button type="button" class="btn btn-primary" onclick="buscarClientePorId()">Buscar por ID</button>
+          <input id="filtro-cliente" placeholder="Buscar cliente por nome..." />
+          <button type="button" class="btn btn-primary" onclick="carregarClientes()">Buscar</button>
+          <button type="button" class="btn btn-secondary" onclick="limparFiltrosCliente()">Listar Todos</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-clientes">
+              <tr th:each="c : ${clientes}">
+                <td th:text="${c.idCliente}"></td>
+                <td th:text="${c.nomeCliente}"></td>
+                <td th:text="${c.cpf}"></td>
+                <td th:text="${c.telefone}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:attr="data-id=${c.idCliente}">
+                  <button class="btn btn-edit" onclick="editarCliente(Number(this.parentElement.dataset.id))">Editar</button>
+                  <button class="btn btn-delete" onclick="excluirCliente(Number(this.parentElement.dataset.id))">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-vendas" class="panel">
+      <div class="card">
+        <h2 id="venda-form-title">Registrar Venda (INSERT)</h2>
+        <form id="form-venda">
+          <input type="hidden" id="venda-id" />
+          <div class="grid">
+            <div>
+              <label for="venda-cliente">Cliente</label>
+              <select id="venda-cliente" required></select>
+            </div>
+            <div>
+              <label for="venda-produto">Produto Esportivo</label>
+              <select id="venda-produto" required onchange="preencherValorProdutoSelecionado()"></select>
+            </div>
+            <div>
+              <label for="dataVenda">Data da Venda</label>
+              <input id="dataVenda" type="date" required />
+            </div>
+            <div>
+              <label for="valorTotal">Valor Total (R$)</label>
+              <input id="valorTotal" type="number" step="0.01" min="0" required />
+            </div>
+            <div>
+              <label for="formaPagamento">Forma de Pagamento</label>
+              <select id="formaPagamento" required>
+                <option value="Pix">Pix</option>
+                <option value="Cartao de Credito">Cartao de Credito</option>
+                <option value="Cartao de Debito">Cartao de Debito</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="btn-salvar-venda" class="btn btn-primary">Salvar Venda</button>
+            <button type="button" class="btn btn-secondary" onclick="resetVendaForm()">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Vendas Registradas (SELECT / UPDATE / DELETE)</h2>
+        <div class="toolbar">
+          <input id="filtro-venda-id" class="id-input" type="number" min="1" placeholder="ID..." />
+          <button type="button" class="btn btn-primary" onclick="buscarVendaPorId()">Buscar por ID</button>
+          <input id="filtro-pagamento" placeholder="Filtrar por pagamento..." />
+          <button type="button" class="btn btn-primary" onclick="carregarVendas()">Filtrar</button>
+          <button type="button" class="btn btn-secondary" onclick="limparFiltrosVenda()">Listar Todas</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Produto</th>
+                <th>Data</th>
+                <th>Valor Total</th>
+                <th>Pagamento</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-vendas">
+              <tr th:each="v : ${vendas}">
+                <td th:text="${v.idVenda}"></td>
+                <td th:text="${v.cliente.nomeCliente}"></td>
+                <td th:text="${v.produtoEsportivo.nomeProduto}"></td>
+                <td th:text="${v.dataVenda}"></td>
+                <td th:text="${v.valorTotal}"></td>
+                <td th:text="${v.formaPagamento}"></td>
+                <td th:attr="data-id=${v.idVenda}">
+                  <button class="btn btn-edit" onclick="editarVenda(Number(this.parentElement.dataset.id))">Editar</button>
+                  <button class="btn btn-delete" onclick="excluirVenda(Number(this.parentElement.dataset.id))">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "";
+
+    let produtosCache = [];
+    let clientesCache = [];
+    let vendasCache = [];
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, ch => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+      ));
+    }
+
+    function hojeISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = "status " + (isError ? "err" : "ok");
+      clearTimeout(window.__statusTimer);
+      window.__statusTimer = setTimeout(() => { el.className = "status"; }, 4500);
+    }
+
+    async function api(path, options = {}) {
+      const res = await fetch(API_BASE + path, {
+        headers: { "Content-Type": "application/json" },
+        ...options
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || ("Erro HTTP " + res.status));
+      }
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "vendas") {
+          preencherSelectsVenda();
+          carregarVendas();
+        }
+      });
+    });
+
+    function formatarMoeda(v) {
+      return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderProdutos(lista) {
+      const tbody = document.getElementById("tbody-produtos");
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">Nenhum produto encontrado.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = lista.map(p => `
+        <tr>
+          <td>${p.idProduto}</td>
+          <td>${esc(p.nomeProduto)}</td>
+          <td>${esc(p.modalidadeEsportiva)}</td>
+          <td>${esc(p.marca || "-")}</td>
+          <td>${formatarMoeda(p.precoProduto)}</td>
+          <td>${p.quantidadeEstoque}</td>
+          <td>
+            <button class="btn btn-edit" onclick="editarProduto(${p.idProduto})">Editar</button>
+            <button class="btn btn-delete" onclick="excluirProduto(${p.idProduto})">Excluir</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function carregarProdutos() {
+      try {
+        const mod = document.getElementById("filtro-modalidade").value.trim();
+        const url = mod ? `/produtos?modalidade=${encodeURIComponent(mod)}` : "/produtos";
+        const lista = (await api(url)) || [];
+        if (!mod) produtosCache = lista;
+        renderProdutos(lista);
+        preencherSelectsVenda();
+      } catch (e) {
+        showStatus("Erro ao carregar produtos: " + e.message, true);
+      }
+    }
+
+    async function buscarProdutoPorId() {
+      const id = document.getElementById("filtro-produto-id").value.trim();
+      if (!id) return carregarProdutos();
+      try {
+        const item = await api(`/produtos/${id}`);
+        renderProdutos(item ? [item] : []);
+        if (!item) showStatus("Produto nao encontrado para o ID " + id, true);
+      } catch (e) {
+        showStatus("Erro ao buscar produto: " + e.message, true);
+      }
+    }
+
+    function limparFiltrosProduto() {
+      document.getElementById("filtro-produto-id").value = "";
+      document.getElementById("filtro-modalidade").value = "";
+      carregarProdutos();
+    }
+
+    async function editarProduto(id) {
+      let p;
+      try {
+        p = await api(`/produtos/${id}`);
+      } catch (erro) {
+        showStatus("Falha ao abrir o cadastro: " + erro.message, true);
+        return;
+      }
+      if (!p) return;
+      document.getElementById("produto-id").value = p.idProduto;
+      document.getElementById("nomeProduto").value = p.nomeProduto;
+      document.getElementById("modalidadeEsportiva").value = p.modalidadeEsportiva;
+      document.getElementById("precoProduto").value = p.precoProduto;
+      document.getElementById("quantidadeEstoque").value = p.quantidadeEstoque;
+      document.getElementById("marca").value = p.marca || "";
+      document.getElementById("produto-form-title").textContent = "Editar Produto #" + p.idProduto + " (UPDATE)";
+      document.getElementById("btn-salvar-produto").textContent = "Atualizar Produto";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetProdutoForm() {
+      document.getElementById("form-produto").reset();
+      document.getElementById("produto-id").value = "";
+      document.getElementById("produto-form-title").textContent = "Cadastrar Produto Esportivo (INSERT)";
+      document.getElementById("btn-salvar-produto").textContent = "Salvar Produto";
+    }
+
+    document.getElementById("form-produto").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("produto-id").value;
+      const body = {
+        nomeProduto: document.getElementById("nomeProduto").value.trim(),
+        modalidadeEsportiva: document.getElementById("modalidadeEsportiva").value.trim(),
+        precoProduto: Number(document.getElementById("precoProduto").value),
+        quantidadeEstoque: Number(document.getElementById("quantidadeEstoque").value),
+        marca: document.getElementById("marca").value.trim() || null
+      };
+      try {
+        await api(id ? `/produtos/${id}` : "/produtos", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(body)
+        });
+        resetProdutoForm();
+        await carregarProdutos();
+        showStatus(id ? "Produto atualizado com sucesso (UPDATE)." : "Produto cadastrado com sucesso (INSERT).");
+      } catch (err) {
+        showStatus("Erro ao salvar produto: " + err.message, true);
+      }
+    });
+
+    async function excluirProduto(id) {
+      try {
+        await api(`/produtos/${id}`, { method: "DELETE" });
+        await carregarProdutos();
+        showStatus("Produto excluido com sucesso (DELETE).");
+      } catch (err) {
+        showStatus("Nao foi possivel excluir produto (verifique vendas vinculadas).", true);
+      }
+    }
+
+    function renderClientes(lista) {
+      const tbody = document.getElementById("tbody-clientes");
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">Nenhum cliente encontrado.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = lista.map(c => `
+        <tr>
+          <td>${c.idCliente}</td>
+          <td>${esc(c.nomeCliente)}</td>
+          <td>${esc(c.cpf)}</td>
+          <td>${esc(c.telefone)}</td>
+          <td>${esc(c.email)}</td>
+          <td>
+            <button class="btn btn-edit" onclick="editarCliente(${c.idCliente})">Editar</button>
+            <button class="btn btn-delete" onclick="excluirCliente(${c.idCliente})">Excluir</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function carregarClientes() {
+      try {
+        const nome = document.getElementById("filtro-cliente").value.trim();
+        const url = nome ? `/clientes?nome=${encodeURIComponent(nome)}` : "/clientes";
+        const lista = (await api(url)) || [];
+        if (!nome) clientesCache = lista;
+        renderClientes(lista);
+        preencherSelectsVenda();
+      } catch (e) {
+        showStatus("Erro ao carregar clientes: " + e.message, true);
+      }
+    }
+
+    async function buscarClientePorId() {
+      const id = document.getElementById("filtro-cliente-id").value.trim();
+      if (!id) return carregarClientes();
+      try {
+        const item = await api(`/clientes/${id}`);
+        renderClientes(item ? [item] : []);
+        if (!item) showStatus("Cliente nao encontrado para o ID " + id, true);
+      } catch (e) {
+        showStatus("Erro ao buscar cliente: " + e.message, true);
+      }
+    }
+
+    function limparFiltrosCliente() {
+      document.getElementById("filtro-cliente-id").value = "";
+      document.getElementById("filtro-cliente").value = "";
+      carregarClientes();
+    }
+
+    async function editarCliente(id) {
+      let c;
+      try {
+        c = await api(`/clientes/${id}`);
+      } catch (erro) {
+        showStatus("Falha ao abrir o cadastro: " + erro.message, true);
+        return;
+      }
+      if (!c) return;
+      document.getElementById("cliente-id").value = c.idCliente;
+      document.getElementById("nomeCliente").value = c.nomeCliente;
+      document.getElementById("cpf").value = c.cpf;
+      document.getElementById("telefone").value = c.telefone;
+      document.getElementById("email").value = c.email;
+      document.getElementById("cliente-form-title").textContent = "Editar Cliente #" + c.idCliente + " (UPDATE)";
+      document.getElementById("btn-salvar-cliente").textContent = "Atualizar Cliente";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetClienteForm() {
+      document.getElementById("form-cliente").reset();
+      document.getElementById("cliente-id").value = "";
+      document.getElementById("cliente-form-title").textContent = "Cadastrar Cliente (INSERT)";
+      document.getElementById("btn-salvar-cliente").textContent = "Salvar Cliente";
+    }
+
+    document.getElementById("form-cliente").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("cliente-id").value;
+      const body = {
+        nomeCliente: document.getElementById("nomeCliente").value.trim(),
+        cpf: document.getElementById("cpf").value.trim(),
+        telefone: document.getElementById("telefone").value.trim(),
+        email: document.getElementById("email").value.trim()
+      };
+      try {
+        await api(id ? `/clientes/${id}` : "/clientes", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(body)
+        });
+        resetClienteForm();
+        await carregarClientes();
+        showStatus(id ? "Cliente atualizado com sucesso (UPDATE)." : "Cliente cadastrado com sucesso (INSERT).");
+      } catch (err) {
+        showStatus("Erro ao salvar cliente: " + err.message, true);
+      }
+    });
+
+    async function excluirCliente(id) {
+      try {
+        await api(`/clientes/${id}`, { method: "DELETE" });
+        await carregarClientes();
+        showStatus("Cliente excluido com sucesso (DELETE).");
+      } catch (err) {
+        showStatus("Nao foi possivel excluir cliente (verifique vendas vinculadas).", true);
+      }
+    }
+
+    function preencherSelectsVenda() {
+      const selCli = document.getElementById("venda-cliente");
+      const selProd = document.getElementById("venda-produto");
+      selCli.innerHTML = clientesCache.length
+        ? clientesCache.map(c => `<option value="${c.idCliente}">${c.idCliente} - ${esc(c.nomeCliente)}</option>`).join("")
+        : '<option value="" disabled selected>Cadastre um cliente primeiro</option>';
+      selProd.innerHTML = produtosCache.length
+        ? produtosCache.map(p => `<option value="${p.idProduto}">${p.idProduto} - ${esc(p.nomeProduto)} (${formatarMoeda(p.precoProduto)})</option>`).join("")
+        : '<option value="" disabled selected>Cadastre um produto primeiro</option>';
+      if (!document.getElementById("venda-id").value) {
+        preencherValorProdutoSelecionado();
+      }
+    }
+
+    function preencherValorProdutoSelecionado() {
+      const idProd = Number(document.getElementById("venda-produto").value);
+      const prod = produtosCache.find(p => p.idProduto === idProd);
+      if (prod && !document.getElementById("venda-id").value) {
+        document.getElementById("valorTotal").value = prod.precoProduto;
+      }
+    }
+
+    function renderVendas(lista) {
+      const tbody = document.getElementById("tbody-vendas");
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">Nenhuma venda encontrada.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = lista.map(v => `
+        <tr>
+          <td>${v.idVenda}</td>
+          <td>${esc(v.cliente ? v.cliente.nomeCliente : "-")}</td>
+          <td>${esc(v.produtoEsportivo ? v.produtoEsportivo.nomeProduto : "-")}</td>
+          <td>${esc(v.dataVenda)}</td>
+          <td>${formatarMoeda(v.valorTotal)}</td>
+          <td>${esc(v.formaPagamento)}</td>
+          <td>
+            <button class="btn btn-edit" onclick="editarVenda(${v.idVenda})">Editar</button>
+            <button class="btn btn-delete" onclick="excluirVenda(${v.idVenda})">Excluir</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function carregarVendas() {
+      try {
+        const pg = document.getElementById("filtro-pagamento").value.trim();
+        const url = pg ? `/vendas?formaPagamento=${encodeURIComponent(pg)}` : "/vendas";
+        const lista = (await api(url)) || [];
+        if (!pg) vendasCache = lista;
+        renderVendas(lista);
+      } catch (e) {
+        showStatus("Erro ao carregar vendas: " + e.message, true);
+      }
+    }
+
+    async function buscarVendaPorId() {
+      const id = document.getElementById("filtro-venda-id").value.trim();
+      if (!id) return carregarVendas();
+      try {
+        const item = await api(`/vendas/${id}`);
+        renderVendas(item ? [item] : []);
+        if (!item) showStatus("Venda nao encontrada para o ID " + id, true);
+      } catch (e) {
+        showStatus("Erro ao buscar venda: " + e.message, true);
+      }
+    }
+
+    function limparFiltrosVenda() {
+      document.getElementById("filtro-venda-id").value = "";
+      document.getElementById("filtro-pagamento").value = "";
+      carregarVendas();
+    }
+
+    async function editarVenda(id) {
+      let v;
+      try {
+        v = await api(`/vendas/${id}`);
+      } catch (erro) {
+        showStatus("Falha ao abrir o cadastro: " + erro.message, true);
+        return;
+      }
+      if (!v) return;
+      document.getElementById("venda-id").value = v.idVenda;
+      if (v.cliente) document.getElementById("venda-cliente").value = v.cliente.idCliente;
+      if (v.produtoEsportivo) document.getElementById("venda-produto").value = v.produtoEsportivo.idProduto;
+      document.getElementById("dataVenda").value = v.dataVenda;
+      document.getElementById("valorTotal").value = v.valorTotal;
+      document.getElementById("formaPagamento").value = v.formaPagamento;
+      document.getElementById("venda-form-title").textContent = "Editar Venda #" + v.idVenda + " (UPDATE)";
+      document.getElementById("btn-salvar-venda").textContent = "Atualizar Venda";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetVendaForm() {
+      document.getElementById("form-venda").reset();
+      document.getElementById("venda-id").value = "";
+      document.getElementById("dataVenda").value = hojeISO();
+      document.getElementById("venda-form-title").textContent = "Registrar Venda (INSERT)";
+      document.getElementById("btn-salvar-venda").textContent = "Salvar Venda";
+      preencherValorProdutoSelecionado();
+    }
+
+    document.getElementById("form-venda").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("venda-id").value;
+      const body = {
+        cliente: { idCliente: Number(document.getElementById("venda-cliente").value) },
+        produtoEsportivo: { idProduto: Number(document.getElementById("venda-produto").value) },
+        dataVenda: document.getElementById("dataVenda").value,
+        valorTotal: Number(document.getElementById("valorTotal").value),
+        formaPagamento: document.getElementById("formaPagamento").value
+      };
+      try {
+        await api(id ? `/vendas/${id}` : "/vendas", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(body)
+        });
+        resetVendaForm();
+        await carregarVendas();
+        showStatus(id ? "Venda atualizada com sucesso (UPDATE)." : "Venda registrada com sucesso (INSERT).");
+      } catch (err) {
+        showStatus("Erro ao salvar venda: " + err.message, true);
+      }
+    });
+
+    async function excluirVenda(id) {
+      try {
+        await api(`/vendas/${id}`, { method: "DELETE" });
+        await carregarVendas();
+        showStatus("Venda excluida com sucesso (DELETE).");
+      } catch (err) {
+        showStatus("Erro ao excluir venda: " + err.message, true);
+      }
+    }
+
+    (async function init() {
+      document.getElementById("dataVenda").value = hojeISO();
+      await Promise.all([carregarProdutos(), carregarClientes()]);
+      await carregarVendas();
+    })();
+  </script>
+</body>
+</html>
